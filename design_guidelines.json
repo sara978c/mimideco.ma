@@ -1,0 +1,122 @@
+{
+  "identity": {
+    "name": "Mimi Deco",
+    "tagline": "L'Art de Vivre à la Marocaine, Réinventé.",
+    "mission": "Transformer des espaces ordinaires en sanctuaires d'élégance et de confort, alliant modernité et touches marocaines subtiles.",
+    "tone": "Sophisticated, Welcoming, Transformative, Personal",
+    "archetype": "The Creator / The Magician"
+  },
+  "typography": {
+    "primary_font": "Playfair Display",
+    "secondary_font": "Manrope",
+    "accent_font": "La Belle Aurore",
+    "scale": {
+      "h1": "text-5xl md:text-7xl font-serif tracking-tight leading-none",
+      "h2": "text-4xl md:text-5xl font-serif tracking-tight",
+      "h3": "text-2xl md:text-3xl font-serif",
+      "body": "text-base md:text-lg font-sans leading-relaxed text-muted-foreground",
+      "caption": "text-sm font-sans tracking-widest uppercase text-muted-foreground"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": "#F9F8F6",
+      "foreground": "#1A1A1A",
+      "primary": "#C06C55",
+      "secondary": "#8DA399",
+      "accent": "#1B4D3E",
+      "muted": "#E5E0D8",
+      "border": "#E5E0D8"
+    },
+    "usage": {
+      "background": "bg-[#F9F8F6]",
+      "text_main": "text-[#1A1A1A]",
+      "text_muted": "text-[#1A1A1A]/70",
+      "primary_btn": "bg-[#C06C55] hover:bg-[#A65A44] text-white",
+      "accent_element": "text-[#1B4D3E] or bg-[#1B4D3E]"
+    }
+  },
+  "layout": {
+    "grid_system": "Bento Grid (Mode A)",
+    "spacing": "Generous (p-8 to p-32)",
+    "container": "max-w-7xl mx-auto px-4 md:px-8",
+    "strategies": [
+      "Asymmetry is key. Never center everything.",
+      "Use negative space to let designs breathe.",
+      "Overlap elements (images over text, text over images) to create depth."
+    ]
+  },
+  "components": {
+    "buttons": {
+      "style": "rounded-full px-8 py-4 transition-all duration-300 ease-out hover:scale-105 active:scale-95",
+      "primary": "bg-[#C06C55] text-white shadow-lg shadow-[#C06C55]/20",
+      "secondary": "bg-transparent border border-[#1A1A1A]/20 text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white"
+    },
+    "cards": {
+      "style": "bg-white/50 backdrop-blur-sm border border-white/40 shadow-sm hover:shadow-md transition-all duration-300 rounded-2xl overflow-hidden"
+    },
+    "navbar": {
+      "style": "fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-5xl bg-white/80 backdrop-blur-xl border border-white/20 rounded-full shadow-sm z-50 px-6 py-3 flex justify-between items-center"
+    }
+  },
+  "motion": {
+    "library": "framer-motion",
+    "scroll": "lenis",
+    "animations": {
+      "fade_up": {
+        "initial": { "opacity": 0, "y": 40 },
+        "whileInView": { "opacity": 1, "y": 0 },
+        "viewport": { "once": true },
+        "transition": { "duration": 0.8, "ease": "easeOut" }
+      },
+      "stagger_children": {
+        "visible": { "transition": { "staggerChildren": 0.1 } }
+      },
+      "parallax": "Use useScroll and useTransform for subtle vertical shifts on images."
+    }
+  },
+  "images": {
+    "hero": {
+      "url": "https://images.unsplash.com/photo-1757262798623-a215e869d708?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Modern bright living room interior",
+      "usage": "Full screen hero background or large split-screen image"
+    },
+    "portfolio": [
+      {
+        "url": "https://images.unsplash.com/photo-1757262798620-c2cc40cfb440?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Spacious modern living room with sectional",
+        "category": "Living Room"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1757262798677-ab4af4455a58?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Minimalist furniture design",
+        "category": "Furniture"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1758548157747-285c7012db5b?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Open kitchen concept",
+        "category": "Kitchen"
+      }
+    ],
+    "textures": {
+      "moroccan_tile": "https://images.unsplash.com/photo-1762380371792-9a94903663ca?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "usage": "Subtle background overlay or section divider"
+    },
+    "about": {
+      "url": "https://images.unsplash.com/photo-1695712551846-4dc15433fbd4?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Designer working on creative process",
+      "usage": "About section or Process section"
+    }
+  },
+  "universal_guidelines": [
+    "Do not use generic gradients. Use solid colors or subtle noise textures.",
+    "Ensure all text has sufficient contrast (APCA standards).",
+    "Use 'Playfair Display' for all Headings (h1-h3). Use 'Manrope' for body text.",
+    "Buttons must have a 'pill' shape (rounded-full).",
+    "Images must have a subtle parallax effect where possible.",
+    "Use 'sonner' for toast notifications.",
+    "All interactive elements must have `data-testid` attributes.",
+    "Mobile-first: Ensure padding is adjusted for smaller screens (p-4 vs p-12)."
+  ],
+  "instructions_to_main_agent": "You are building a high-end interior design portfolio. Focus on whitespace, typography, and image quality. The 'Bento' grid is crucial for the portfolio section to avoid a boring list of images. Use the provided image URLs. Implement 'Lenis' for smooth scrolling to give it a premium feel. The contact form should be elegant and simple, using Shadcn components but styled to match the brand (Terracotta accents)."
+}
