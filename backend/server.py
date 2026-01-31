@@ -123,17 +123,45 @@ async def get_portfolio():
         },
         {
             "id": "5",
-            "title": "Salle de Bain Luxe",
+            "title": "Salle de Bain Luxe Marbre",
             "category": "Salle de bain",
-            "image_url": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800",
-            "description": "Transformation d'une salle de bain en spa privé"
+            "image_url": "https://images.unsplash.com/photo-1765745518673-b562b7304a53?w=800",
+            "description": "Salle de bain luxueuse en marbre noir et bois avec baignoire îlot"
         },
         {
             "id": "6",
-            "title": "Terrasse Marocaine",
-            "category": "Extérieur",
-            "image_url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800",
-            "description": "Terrasse avec inspiration traditionnelle marocaine"
+            "title": "Salon Moderne Lustre Cristal",
+            "category": "Salon",
+            "image_url": "https://images.unsplash.com/photo-1758448755778-90ebf4d0f1e7?w=800",
+            "description": "Salon contemporain avec lustre en cristal et canapé modulable beige"
+        },
+        {
+            "id": "7",
+            "title": "Chambre Tête de Lit Design",
+            "category": "Chambre",
+            "image_url": "https://images.unsplash.com/photo-1600054648630-e10e710825f6?w=800",
+            "description": "Chambre élégante avec tête de lit capitonnée et tons naturels"
+        },
+        {
+            "id": "8",
+            "title": "Salle de Bain Spa",
+            "category": "Salle de bain",
+            "image_url": "https://images.unsplash.com/photo-1760546120487-ccb54df9838c?w=800",
+            "description": "Salle de bain type spa avec douche à l'italienne et baignoire moderne"
+        },
+        {
+            "id": "9",
+            "title": "Salon Minimaliste Chic",
+            "category": "Salon",
+            "image_url": "https://images.unsplash.com/photo-1757262798677-ab4af4455a58?w=800",
+            "description": "Salon minimaliste avec mobilier épuré et sol en marbre"
+        },
+        {
+            "id": "10",
+            "title": "Vanité Salle de Bain",
+            "category": "Salle de bain",
+            "image_url": "https://images.unsplash.com/photo-1765745518752-68a289300789?w=800",
+            "description": "Meuble vasque moderne avec miroir rond rétroéclairé"
         }
     ]
     return portfolio
