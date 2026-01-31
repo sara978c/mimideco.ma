@@ -116,10 +116,10 @@ async def get_portfolio():
         },
         {
             "id": "4",
-            "title": "Bureau à Domicile",
-            "category": "Bureau",
-            "image_url": "https://images.unsplash.com/photo-1593062096033-9a26b09da705?w=800",
-            "description": "Espace de travail inspirant et productif"
+            "title": "Salon de Jardin Piscine",
+            "category": "Extérieur",
+            "image_url": "https://images.unsplash.com/photo-1721222204128-3f8262e14f35?w=800",
+            "description": "Salon d'extérieur luxueux face à la piscine et jardin paysager"
         },
         {
             "id": "5",
