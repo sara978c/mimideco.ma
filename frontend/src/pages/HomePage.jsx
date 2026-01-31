@@ -64,8 +64,8 @@ const HomePage = () => {
       <section className="relative min-h-screen flex items-center pt-24 pb-16 px-4 md:px-8 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1600"
-            alt="Interior Design"
+            src="https://customer-assets.emergentagent.com/job_27ee2029-9dbd-4b15-b05c-e14c66f7b594/artifacts/ajyl1qoh_mimid3.jpeg"
+            alt="Interior Design by Mimi Deco"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#F9F8F6] via-[#F9F8F6]/80 to-transparent" />
