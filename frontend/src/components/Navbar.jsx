@@ -86,9 +86,10 @@ const Navbar = () => {
 
       {/* Mobile Menu Button */}
       <button
-        className="md:hidden p-2"
+        className="md:hidden p-2 z-50 relative"
         onClick={() => setIsOpen(!isOpen)}
         data-testid="mobile-menu-button"
+        aria-label="Menu"
       >
         {isOpen ? (
           <X className="w-6 h-6 text-[#1A1A1A]" />
