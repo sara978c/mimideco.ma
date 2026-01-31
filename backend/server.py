@@ -91,28 +91,28 @@ async def get_contacts():
 # Portfolio
 @api_router.get("/portfolio", response_model=List[PortfolioProject])
 async def get_portfolio():
-    # Return static portfolio data
+    # Return static portfolio data with real Mimi Deco photos
     portfolio = [
         {
             "id": "1",
-            "title": "Salon Moderne Casablanca",
+            "title": "Salon Luxueux Casablanca",
             "category": "Salon",
-            "image_url": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800",
-            "description": "Rénovation complète d'un salon avec touches modernes"
+            "image_url": "https://customer-assets.emergentagent.com/job_27ee2029-9dbd-4b15-b05c-e14c66f7b594/artifacts/ajyl1qoh_mimid3.jpeg",
+            "description": "Salon élégant avec canapés en velours bleu et touches dorées - Réalisation Mimi Deco"
         },
         {
             "id": "2",
-            "title": "Chambre Parentale",
+            "title": "Chambre Moderne",
             "category": "Chambre",
-            "image_url": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=800",
-            "description": "Ambiance cosy et élégante pour cette chambre"
+            "image_url": "https://customer-assets.emergentagent.com/job_27ee2029-9dbd-4b15-b05c-e14c66f7b594/artifacts/3f35i3cd_mimi4.jpeg",
+            "description": "Chambre raffinée avec tête de lit capitonnée et ambiance chaleureuse - Réalisation Mimi Deco"
         },
         {
             "id": "3",
-            "title": "Cuisine Ouverte",
+            "title": "Cuisine Moderne",
             "category": "Cuisine",
-            "image_url": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800",
-            "description": "Aménagement d'une cuisine moderne et fonctionnelle"
+            "image_url": "https://images.unsplash.com/photo-1639405069836-f82aa6dcb900?w=800",
+            "description": "Cuisine moderne avec îlot central et finitions haut de gamme"
         },
         {
             "id": "4",
