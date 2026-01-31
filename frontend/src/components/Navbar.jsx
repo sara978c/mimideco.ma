@@ -29,7 +29,7 @@ const Navbar = () => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-5xl z-50 px-6 py-3 flex justify-between items-center rounded-full transition-all duration-300 ${
+      className={`fixed top-4 left-1/2 -translate-x-1/2 w-[92%] max-w-5xl z-50 px-4 md:px-6 py-3 flex justify-between items-center rounded-full transition-all duration-300 ${
         scrolled
           ? "bg-white/90 backdrop-blur-xl shadow-lg"
           : "bg-white/70 backdrop-blur-lg"
