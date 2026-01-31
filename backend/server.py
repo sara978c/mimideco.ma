@@ -1,15 +1,14 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from pydantic import BaseModel, Field, ConfigDict, EmailStr
+from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
-
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -19,54 +18,189 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-# Create the main app without a prefix
+# Create the main app
 app = FastAPI()
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
+# ============ MODELS ============
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
+class ContactRequest(BaseModel):
+    model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    name: str
+    email: EmailStr
+    phone: str
+    project_type: str
+    message: str
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    status: str = "new"
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+class ContactCreate(BaseModel):
+    name: str
+    email: EmailStr
+    phone: str
+    project_type: str
+    message: str
 
-# Add your routes to the router instead of directly to app
+class PortfolioProject(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str
+    title: str
+    category: str
+    image_url: str
+    description: str
+
+class Testimonial(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str
+    name: str
+    location: str
+    content: str
+    rating: int
+    image_url: Optional[str] = None
+
+class Service(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str
+    title: str
+    description: str
+    icon: str
+
+# ============ ROUTES ============
+
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Mimi Deco API"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
+# Contact/Devis
+@api_router.post("/contact", response_model=dict)
+async def create_contact(input: ContactCreate):
+    contact_obj = ContactRequest(**input.model_dump())
+    doc = contact_obj.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    await db.contacts.insert_one(doc)
+    return {"success": True, "message": "Votre demande a été envoyée avec succès!"}
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
-    
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
+@api_router.get("/contacts", response_model=List[dict])
+async def get_contacts():
+    contacts = await db.contacts.find({}, {"_id": 0}).to_list(100)
+    return contacts
 
-# Include the router in the main app
+# Portfolio
+@api_router.get("/portfolio", response_model=List[PortfolioProject])
+async def get_portfolio():
+    # Return static portfolio data
+    portfolio = [
+        {
+            "id": "1",
+            "title": "Salon Moderne Casablanca",
+            "category": "Salon",
+            "image_url": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800",
+            "description": "Rénovation complète d'un salon avec touches modernes"
+        },
+        {
+            "id": "2",
+            "title": "Chambre Parentale",
+            "category": "Chambre",
+            "image_url": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=800",
+            "description": "Ambiance cosy et élégante pour cette chambre"
+        },
+        {
+            "id": "3",
+            "title": "Cuisine Ouverte",
+            "category": "Cuisine",
+            "image_url": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800",
+            "description": "Aménagement d'une cuisine moderne et fonctionnelle"
+        },
+        {
+            "id": "4",
+            "title": "Bureau à Domicile",
+            "category": "Bureau",
+            "image_url": "https://images.unsplash.com/photo-1593062096033-9a26b09da705?w=800",
+            "description": "Espace de travail inspirant et productif"
+        },
+        {
+            "id": "5",
+            "title": "Salle de Bain Luxe",
+            "category": "Salle de bain",
+            "image_url": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800",
+            "description": "Transformation d'une salle de bain en spa privé"
+        },
+        {
+            "id": "6",
+            "title": "Terrasse Marocaine",
+            "category": "Extérieur",
+            "image_url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800",
+            "description": "Terrasse avec inspiration traditionnelle marocaine"
+        }
+    ]
+    return portfolio
+
+# Services
+@api_router.get("/services", response_model=List[Service])
+async def get_services():
+    services = [
+        {
+            "id": "1",
+            "title": "Décoration Intérieure",
+            "description": "Transformation complète de vos espaces avec une touche personnalisée et moderne",
+            "icon": "Palette"
+        },
+        {
+            "id": "2",
+            "title": "Aménagement d'Espaces",
+            "description": "Optimisation et réorganisation de vos pièces pour maximiser confort et fonctionnalité",
+            "icon": "Layout"
+        },
+        {
+            "id": "3",
+            "title": "Conseil en Design",
+            "description": "Conseils personnalisés pour vos choix de couleurs, mobilier et accessoires",
+            "icon": "Lightbulb"
+        },
+        {
+            "id": "4",
+            "title": "Suivi de Projet",
+            "description": "Accompagnement complet de A à Z pour la réalisation de votre projet déco",
+            "icon": "ClipboardCheck"
+        }
+    ]
+    return services
+
+# Testimonials
+@api_router.get("/testimonials", response_model=List[Testimonial])
+async def get_testimonials():
+    testimonials = [
+        {
+            "id": "1",
+            "name": "Fatima Z.",
+            "location": "Casablanca",
+            "content": "Mimi Deco a transformé notre appartement en un véritable cocon. Le résultat dépasse toutes nos attentes!",
+            "rating": 5,
+            "image_url": None
+        },
+        {
+            "id": "2",
+            "name": "Youssef B.",
+            "location": "Rabat",
+            "content": "Professionnalisme et créativité au rendez-vous. Je recommande vivement leurs services.",
+            "rating": 5,
+            "image_url": None
+        },
+        {
+            "id": "3",
+            "name": "Amina K.",
+            "location": "Marrakech",
+            "content": "Une écoute exceptionnelle et des propositions parfaitement adaptées à nos goûts. Merci Mimi Deco!",
+            "rating": 5,
+            "image_url": None
+        }
+    ]
+    return testimonials
+
+# Include the router
 app.include_router(api_router)
 
 app.add_middleware(

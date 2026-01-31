@@ -1,34 +1,146 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* Custom styles for Mimi Deco */
+
+/* Bento Grid */
+.bento-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, 1fr);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+@media (min-width: 768px) {
+  .bento-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+  
+  .bento-item:nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  
+  .bento-item:nth-child(2) {
+    grid-column: span 2;
+  }
+  
+  .bento-item:nth-child(3) {
+    grid-column: span 1;
+  }
+  
+  .bento-item:nth-child(4) {
+    grid-column: span 1;
+  }
+  
+  .bento-item:nth-child(5) {
+    grid-column: span 2;
+  }
+  
+  .bento-item:nth-child(6) {
+    grid-column: span 2;
+  }
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+/* Hero gradient overlay */
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(249, 248, 246, 0) 0%,
+    rgba(249, 248, 246, 0.3) 50%,
+    rgba(249, 248, 246, 0.9) 100%
+  );
 }
 
-.App-link {
-    color: #61dafb;
+/* Service card hover */
+.service-card {
+  transition: all 0.3s ease;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(192, 108, 85, 0.1);
+}
+
+/* Testimonial card */
+.testimonial-card {
+  position: relative;
+}
+
+.testimonial-card::before {
+  content: '"';
+  font-family: 'Playfair Display', serif;
+  font-size: 6rem;
+  color: #C06C55;
+  opacity: 0.1;
+  position: absolute;
+  top: -20px;
+  left: 10px;
+  line-height: 1;
+}
+
+/* Input focus */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #C06C55;
+  box-shadow: 0 0 0 3px rgba(192, 108, 85, 0.1);
+}
+
+/* Button styles */
+.btn-primary {
+  background-color: #C06C55;
+  color: white;
+  border-radius: 9999px;
+  padding: 1rem 2rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 30px rgba(192, 108, 85, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: #A65A44;
+  transform: scale(1.05);
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: #1A1A1A;
+  border: 1px solid rgba(26, 26, 26, 0.2);
+  border-radius: 9999px;
+  padding: 1rem 2rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background-color: #1A1A1A;
+  color: white;
+}
+
+/* Section spacing */
+section {
+  padding: 4rem 1rem;
+}
+
+@media (min-width: 768px) {
+  section {
+    padding: 8rem 2rem;
+  }
+}
+
+/* Loading spinner */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
